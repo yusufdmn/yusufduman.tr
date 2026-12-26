@@ -27,11 +27,16 @@
       scroll-behavior: smooth;
     }
 
+    img {
+      max-width: 100%;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.6;
+      overflow-wrap: break-word;
     }
 
     a {
@@ -113,6 +118,7 @@
 
     .hero-text {
       max-width: 34rem;
+      min-width: 0;
     }
 
     h1 {
@@ -277,6 +283,7 @@
       padding: 1.4rem 1.5rem;
       display: flex;
       flex-direction: column;
+      min-width: 0;
       transition: border-color 0.2s ease;
     }
 
@@ -336,6 +343,7 @@
     .strip img {
       height: 260px;
       width: auto;
+      max-width: none;
       flex-shrink: 0;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -368,6 +376,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1rem 1.15rem;
+      min-width: 0;
     }
 
     .bits .icon {
@@ -450,10 +459,12 @@
         width: 280px;
       }
 
+      /* minmax(0, 1fr), not 1fr: a plain 1fr column grows to fit its
+         widest content, so a screenshot row made the page wider than the phone */
       .grid,
       .bits,
       .facts {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .nav {
@@ -462,6 +473,18 @@
     }
 
     @media (max-width: 480px) {
+      .wrap {
+        padding: 0 1.1rem;
+      }
+
+      .nav {
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 1.15rem 1.1rem;
+      }
+
       h1 {
         font-size: 1.75rem;
       }
