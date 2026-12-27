@@ -141,6 +141,17 @@
       color: var(--text-dim);
     }
 
+    .hero-text .lead {
+      color: var(--heading);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 0.6rem;
+    }
+
+    .hero-text .story {
+      color: var(--text-dim);
+    }
+
     .links {
       list-style: none;
       display: flex;
@@ -322,6 +333,17 @@
       margin-top: 1rem;
     }
 
+    .card figure.diagram img {
+      width: auto;
+      max-height: 460px;
+      margin: 0 auto;
+      background: #fff;
+    }
+
+    .card figure.shot img {
+      max-width: 640px;
+    }
+
     .card figure img {
       display: block;
       width: 100%;
@@ -356,6 +378,32 @@
 
     .strip:not(:has(img)) {
       display: none;
+    }
+
+    /* ---------- certificate ---------- */
+
+    .cert {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+      margin-top: 1.75rem;
+      padding: 0.9rem 1.15rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .cert-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .cert strong {
+      color: var(--heading);
+      font-weight: 600;
     }
 
     /* ---------- small bits list ---------- */
@@ -517,9 +565,19 @@
         <img class="avatar" src="assets/DEC-IX_my_photo.jpg" alt="Yusuf Duman" width="1467" height="1515">
       </div>
       <div class="hero-text">
-        <h1>Hi, I'm Yusuf <span class="wave" aria-hidden="true">👋</span></h1>
-        <p>I build backend systems, mostly with C# and .NET, and these days I work at Vatan Bilgisayar in Istanbul. I like clean architecture, systems that don't fall over, and figuring out why things break.</p>
-        <p class="dim">Curious, always learning, and both fascinated by and a bit skeptical of AI and agentic systems. Before the backend work I made small mobile games, quiz apps, WordPress sites and YouTube edits. Some of them are further down.</p>
+        <h1>Hello Hello, I'm Yusuf <span class="wave" aria-hidden="true">👋</span></h1>
+        <p class="lead">I build &amp; maintain software.</p>
+        <p class="story">
+          I've been programming since 2018.<br>
+          Started from point zero, where I enjoyed this job the most: turning my imagination into something real via HTML-CSS.<br>
+          Then Android apps and games: loved advertising them and seeing people download them on the Play Store.<br>
+          A different pleasure.<br>
+          Freelancing via WordPress followed: earned my first real money in tech, can't describe that joy with words!<br>
+          Then I got into backend systems and cloud, where the real tech world spins around.<br>
+          A totally different window to the world for me.<br>
+          Since then, I've been stacking my knowledge and practice on top of that.<br>
+          With AI getting into the job, I'm trying to be the best at utilizing it.
+        </p>
 
         <ul class="links">
           <li>
@@ -564,7 +622,7 @@
           <li>
             <h3>EPAM Systems</h3>
             <div class="meta">.NET Developer Trainee · Sep 2025 – Jun 2026</div>
-            <p>Built REST APIs with ASP.NET Core and a microservices backend with Clean Architecture. Worked with MSSQL and MongoDB, Azure services, auth, and a lot of code reviews.</p>
+            <p>Worked in an international environment. Built REST APIs with ASP.NET Core and a microservices backend with Clean Architecture. Worked with MSSQL and MongoDB, Azure services, auth, and a lot of code reviews.</p>
           </li>
           <li>
             <h3>Airties</h3>
@@ -572,6 +630,12 @@
             <p>Manual and API testing with Postman, plus digging into networking issues with the engineering teams.</p>
           </li>
         </ol>
+
+        <div class="cert">
+          <span class="cert-label">Certificate</span>
+          <strong>Claude Certified Architect – Foundations</strong>
+          <span class="meta">Anthropic · Apr 2026</span>
+        </div>
       </section>
 
       <section id="projects" aria-labelledby="projects-title">
@@ -583,6 +647,9 @@
             <h3>Platform Wallet</h3>
             <div class="meta">.NET 8 · double-entry ledger</div>
             <p>A self-hostable wallet a platform can drop in to track internal money: balances, store credit, points. Every write is two postings that sum to zero, a saga handles multi-step transfers and rolls back on failure, and two layers of idempotency make retries safe.</p>
+            <figure class="diagram">
+              <img src="https://github.com/user-attachments/assets/ff0ab9f4-d328-45cd-a623-17407f0da73e" alt="Platform Wallet high-level architecture" width="842" height="1264" loading="lazy" onerror="this.parentElement.remove()">
+            </figure>
             <ul class="tags">
               <li>C#</li><li>gRPC</li><li>RabbitMQ</li><li>PostgreSQL</li><li>Redis</li><li>Keycloak</li><li>OpenTelemetry</li>
             </ul>
@@ -604,8 +671,10 @@
 
           <article class="card wide">
             <h3>DecenSocial</h3>
-            <div class="meta">Decentralized social media · Ethereum testnet</div>
-            <p>A small social network that lives on the blockchain. Accounts are NFTs, an ERC-20 token pays for verification and follows, and smart contracts handle posts, followers and reports that can suspend an account.</p>
+            <div class="meta">Decentralized social media · Ethereum Testnet</div>
+            <p>One of the most satisfying and proudest projects I've ever made:</p>
+            <p>A small social network that lives on the blockchain. Totally decentralized, free of authority and governed by the majority!</p>
+            <p>Your account is an NFT, you pay with an ERC-20 token to get verified or to follow someone, and Solidity smart contracts take care of the rest: posts, followers, and reports that can get an account suspended.</p>
             <div class="strip desktop">
               <img src="https://github.com/user-attachments/assets/820c4b96-355d-4ac6-a000-d69bc74171b0" alt="DecenSocial login and register screen" loading="lazy" onerror="this.remove()">
               <img src="https://github.com/user-attachments/assets/c4335003-f583-4db2-bc0b-32b80d825f14" alt="DecenSocial home feed" loading="lazy" onerror="this.remove()">
@@ -620,7 +689,12 @@
           <article class="card wide">
             <h3>Glory of Warrior</h3>
             <div class="meta">Unity · 3D arena battle game</div>
+            <p>The last game I made, that's where I understood making games is not for me :D</p>
+            <p>Poured lots of time and thought into having a clean and maintainable system behind it.</p>
             <p>A medieval arena where you fight AI enemies until you're the last one standing. Built with MVC, dependency injection and state machines for the AI, then tuned with GPU instancing, batching and a custom mesh combiner to cut draw calls.</p>
+            <figure class="shot">
+              <img src="assets/projects/glory-inventory.jpg" alt="Glory of Warrior weapons inventory next to the player character" width="815" height="363" loading="lazy">
+            </figure>
             <ul class="tags">
               <li>Unity</li><li>C#</li><li>Zenject</li><li>NavMesh</li>
             </ul>
@@ -643,9 +717,9 @@
               </div>
             </div>
             <p>A geography quiz: guess the capital or the country, continent by continent.</p>
-            <figure>
+            <div class="strip">
               <img src="assets/projects/capital-quiz-screens.jpg" alt="Four Capital Quiz screens: mode selection, continent list and two quiz questions" width="669" height="300" loading="lazy">
-            </figure>
+            </div>
           </article>
 
           <article class="card">
@@ -678,7 +752,7 @@
           <article class="card">
             <h3>Ball Stack Run</h3>
             <div class="meta">Unity · 2021 · once on Google Play</div>
-            <p>Stack up balls as you run, dodge the traps, and throw them at the multipliers at the end.</p>
+            <p>One of the billions of other Hyper Casual Games XD</p>
             <div class="strip">
               <img src="assets/projects/ballstack-start.jpg" alt="Ball Stack Run start of a level" width="360" height="640" loading="lazy">
               <img src="assets/projects/ballstack-ring.jpg" alt="Ball Stack Run passing a ring obstacle" width="360" height="640" loading="lazy">
@@ -727,7 +801,7 @@
             <span class="icon" aria-hidden="true">✍️</span>
             <div>
               <strong>A Medium article</strong>
-              <p><a href="https://medium.com/@yusuf_duman/how-to-make-customizable-editor-windows-simply-in-unity-6381e9ff311f" target="_blank" rel="noopener noreferrer">How to make customizable editor windows in Unity</a>, a step-by-step guide.</p>
+              <p>Will continue writing one day! So far:<br><a href="https://medium.com/@yusuf_duman/how-to-make-customizable-editor-windows-simply-in-unity-6381e9ff311f" target="_blank" rel="noopener noreferrer">How to make customizable editor windows in Unity</a>, a step-by-step guide.</p>
             </div>
           </li>
         </ul>
@@ -739,19 +813,18 @@
         <div class="facts">
           <div class="card">
             <h3>Marmara University</h3>
-            <div class="meta">B.Sc. Computer Engineering · graduated Feb 2026</div>
-            <p>Including an Erasmus exchange in Málaga, Spain.</p>
+            <div class="meta">B.Sc. Computer Engineering · Istanbul · graduated Feb 2026</div>
           </div>
           <div class="card">
-            <h3>Claude Certified Architect – Foundations</h3>
-            <div class="meta">Anthropic · Apr 2026</div>
+            <h3>University of Málaga</h3>
+            <div class="meta">Erasmus exchange · Málaga, Spain</div>
           </div>
         </div>
 
         <div class="skills">
           <h3>Things I use</h3>
           <ul class="tags">
-            <li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>EF Core</li><li>gRPC</li><li>MSSQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>Docker</li><li>Azure</li><li>OpenTelemetry</li><li>Git</li><li>Unity</li><li>Solidity</li>
+            <li>C#</li><li>.NET</li><li>ASP.NET Core</li><li>EF Core</li><li>gRPC</li><li>MSSQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>RabbitMQ</li><li>Java</li><li>Python</li><li>Docker</li><li>Kubernetes</li><li>Azure</li><li>OpenTelemetry</li><li>Git</li><li>Unity</li><li>Solidity</li>
           </ul>
         </div>
       </section>
