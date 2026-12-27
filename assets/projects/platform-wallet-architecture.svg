@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" role="img" aria-label="Platform Wallet microservices architecture">
+<defs>
+<marker id="synce" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#58a6ff"/></marker>
+<marker id="syncs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#58a6ff"/></marker>
+<marker id="asynce" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f0883e"/></marker>
+<marker id="asyncs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#f0883e"/></marker>
+<marker id="obse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3fb950"/></marker>
+<marker id="obss" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#3fb950"/></marker>
+</defs>
+<text x="24" y="36" font-size="20" fill="#f0f6fc" font-weight="700" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Platform Wallet</text>
+<text x="190" y="36" font-size="14" fill="#a78bfa" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">microservices architecture</text>
+<rect x="10" y="262" width="140" height="56" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="80.0" y="287.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Host Backend</text>
+<text x="80.0" y="305.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">(client)</text>
+<rect x="196" y="255" width="170" height="70" rx="8" fill="#13233a" stroke="#2f5d9e"/>
+<text x="281.0" y="287.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">API Gateway</text>
+<text x="281.0" y="305.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">YARP Reverse Proxy</text>
+<rect x="206" y="120" width="150" height="48" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="281.0" y="149.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Keycloak</text>
+<rect x="196" y="425" width="170" height="56" rx="8" fill="#2a1416" stroke="#da3633"/>
+<text x="281.0" y="450.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Redis *</text>
+<text x="281.0" y="468.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Idempotency cache</text>
+<rect x="14" y="120" width="130" height="48" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="79.0" y="149.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Ops Console</text>
+<path d="M150,290 L194,290" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<text x="172" y="282" font-size="11" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">HTTPS</text>
+<path d="M281,255 L281,170" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<text x="287" y="215" font-size="11" fill="#8b949e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">JWT validation</text>
+<path d="M281,325 L281,423" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<path d="M204,255 L140,170" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-start="url(#syncs)" marker-end="url(#synce)"/>
+<rect x="430" y="76" width="565" height="494" rx="12" fill="none" stroke="#30363d" stroke-dasharray="0"/>
+<text x="446" y="98" font-size="14" fill="#8b949e" font-weight="600" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Application</text>
+<rect x="450" y="112" width="170" height="132" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="535.0" y="134" font-size="13" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Transaction Intake</text>
+<rect x="464" y="146" width="142" height="32" rx="6" fill="#13233a" stroke="#2f5d9e"/>
+<text x="535.0" y="167" font-size="13.5" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">HTTP API</text>
+<path d="M480.0,200 v22 a55.0,6 0 0 0 110,0 v-22" fill="#0d1117" stroke="#3d4b5c"/>
+<ellipse cx="535.0" cy="200" rx="55.0" ry="6" fill="#0d1117" stroke="#3d4b5c"/>
+<text x="535.0" y="219.0" font-size="12.5" fill="#c9d1d9" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">intake_db</text>
+<path d="M535,178 L535,192" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<rect x="805" y="112" width="165" height="92" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="887" y="134" font-size="13" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Balance Query</text>
+<rect x="819" y="146" width="137" height="32" rx="6" fill="#13233a" stroke="#2f5d9e"/>
+<text x="887" y="167" font-size="13.5" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">HTTP API</text>
+<rect x="820" y="236" width="135" height="50" rx="8" fill="#2a1416" stroke="#da3633"/>
+<text x="887.5" y="258.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Redis *</text>
+<text x="887.5" y="276.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">FusionCache L2</text>
+<path d="M875,178 L875,234" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<path d="M899,236 L899,180" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<rect x="635" y="262" width="150" height="56" rx="8" fill="#2b1a0e" stroke="#f0883e"/>
+<text x="710.0" y="287.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">RabbitMQ</text>
+<text x="710.0" y="305.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">message broker</text>
+<rect x="450" y="400" width="170" height="132" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="535.0" y="422" font-size="13" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Saga Orchestrator</text>
+<rect x="464" y="434" width="142" height="32" rx="6" fill="#13233a" stroke="#2f5d9e"/>
+<text x="535.0" y="455" font-size="13.5" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Worker</text>
+<path d="M480.0,488 v22 a55.0,6 0 0 0 110,0 v-22" fill="#0d1117" stroke="#3d4b5c"/>
+<ellipse cx="535.0" cy="488" rx="55.0" ry="6" fill="#0d1117" stroke="#3d4b5c"/>
+<text x="535.0" y="507.0" font-size="12.5" fill="#c9d1d9" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">saga_db</text>
+<rect x="805" y="400" width="165" height="132" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="887.5" y="422" font-size="13" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Ledger</text>
+<rect x="819" y="434" width="137" height="32" rx="6" fill="#13233a" stroke="#2f5d9e"/>
+<text x="887.5" y="455" font-size="13.5" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">gRPC + Worker</text>
+<path d="M832.5,488 v22 a55.0,6 0 0 0 110,0 v-22" fill="#0d1117" stroke="#3d4b5c"/>
+<ellipse cx="887.5" cy="488" rx="55.0" ry="6" fill="#0d1117" stroke="#3d4b5c"/>
+<text x="887.5" y="507.0" font-size="12.5" fill="#c9d1d9" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">ledger_db</text>
+<rect x="635" y="412" width="150" height="132" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="710.0" y="434" font-size="13" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Webhook Dispatcher</text>
+<rect x="649" y="446" width="122" height="32" rx="6" fill="#13233a" stroke="#2f5d9e"/>
+<text x="710.0" y="467" font-size="13.5" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Worker</text>
+<path d="M655.0,500 v22 a55.0,6 0 0 0 110,0 v-22" fill="#0d1117" stroke="#3d4b5c"/>
+<ellipse cx="710.0" cy="500" rx="55.0" ry="6" fill="#0d1117" stroke="#3d4b5c"/>
+<text x="710.0" y="519.0" font-size="12.5" fill="#c9d1d9" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">webhook_db</text>
+<path d="M366,280 L448,192" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<text x="372" y="312" font-size="11" fill="#8b949e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Command</text>
+<text x="372" y="326" font-size="11" fill="#8b949e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">(HTTP)</text>
+<path d="M366,265 L386,265 L386,58 L887,58 L887,110" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<text x="640" y="52" font-size="11" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Query (HTTP)</text>
+<path d="M600,244 L642,262" stroke="#f0883e" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-start="url(#asyncs)" marker-end="url(#asynce)"/>
+<path d="M640,318 L600,400" stroke="#f0883e" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-start="url(#asyncs)" marker-end="url(#asynce)"/>
+<path d="M780,318 L825,400" stroke="#f0883e" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-start="url(#asyncs)" marker-end="url(#asynce)"/>
+<path d="M710,318 L710,410" stroke="#f0883e" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#asynce)"/>
+<path d="M770,262 L845,206" stroke="#f0883e" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#asynce)"/>
+<text x="728" y="232" font-size="11" fill="#f0883e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">cache invalidation</text>
+<text x="728" y="246" font-size="11" fill="#f0883e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">(AMQP)</text>
+<path d="M970,158 L982,158 L982,466 L972,466" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<text x="978" y="316" font-size="11" fill="#8b949e" font-weight="400" text-anchor="end" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">gRPC</text>
+<rect x="635" y="600" width="150" height="56" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="710.0" y="625.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Webhook Target</text>
+<text x="710.0" y="643.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">external URL</text>
+<path d="M710,544 L710,598" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<text x="718" y="580" font-size="11" fill="#8b949e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">HTTP POST</text>
+<rect x="1020" y="76" width="240" height="494" rx="12" fill="none" stroke="#30363d"/>
+<text x="1036" y="98" font-size="14" fill="#8b949e" font-weight="600" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Observability</text>
+<rect x="1036" y="112" width="208" height="48" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="1140.0" y="141.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">OpenTelemetry Collector</text>
+<path d="M995,136 L1034,136" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="3 4" fill="none" marker-end="url(#obse)"/>
+<text x="1014" y="128" font-size="10.5" fill="#3fb950" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">OTel</text>
+<path d="M1052,160 L1052,477" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="3 4" fill="none"/>
+<rect x="1076" y="196" width="168" height="50" rx="8" fill="#161b22" stroke="#58a6ff"/>
+<text x="1160.0" y="218.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Jaeger</text>
+<text x="1160.0" y="236.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">traces</text>
+<path d="M1052,221 L1074,221" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="3 4" fill="none" marker-end="url(#obse)"/>
+<rect x="1076" y="274" width="168" height="50" rx="8" fill="#161b22" stroke="#a371f7"/>
+<text x="1160.0" y="296.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Seq</text>
+<text x="1160.0" y="314.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">logs</text>
+<path d="M1052,299 L1074,299" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="3 4" fill="none" marker-end="url(#obse)"/>
+<rect x="1076" y="352" width="168" height="50" rx="8" fill="#161b22" stroke="#f0883e"/>
+<text x="1160.0" y="374.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Prometheus</text>
+<text x="1160.0" y="392.0" font-size="11.5" fill="#8b949e" font-weight="400" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">metrics</text>
+<path d="M1052,377 L1074,377" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="3 4" fill="none" marker-end="url(#obse)"/>
+<rect x="1076" y="452" width="168" height="50" rx="8" fill="#161b22" stroke="#d29922"/>
+<text x="1160.0" y="482.0" font-size="15" fill="#f0f6fc" font-weight="600" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Grafana</text>
+<path d="M1052,477 L1074,477" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="3 4" fill="none" marker-end="url(#obse)"/>
+<path d="M1160,402 L1160,450" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<path d="M20,622 L60,622" stroke="#58a6ff" stroke-width="1.6" fill="none" marker-end="url(#synce)"/>
+<text x="68" y="626" font-size="12" fill="#8b949e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Synchronous (HTTP / gRPC)</text>
+<path d="M250,622 L290,622" stroke="#f0883e" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-start="url(#asyncs)" marker-end="url(#asynce)"/>
+<text x="298" y="626" font-size="12" fill="#8b949e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Async (AMQP)</text>
+<path d="M410,622 L450,622" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="3 4" fill="none" marker-end="url(#obse)"/>
+<text x="458" y="626" font-size="12" fill="#8b949e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">Observability</text>
+<text x="20" y="654" font-size="12" fill="#8b949e" font-weight="400" text-anchor="start" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif">* = same Redis instance</text>
+</svg>
