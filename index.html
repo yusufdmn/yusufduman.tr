@@ -149,7 +149,19 @@
     }
 
     .hero-text .story {
-      color: var(--text-dim);
+      margin-top: 1.1rem;
+      max-width: 36rem;
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .hero-text .story p {
+      margin-top: 0.85rem;
+    }
+
+    .hero-text .story p:first-child {
+      margin-top: 0;
     }
 
     .links {
@@ -319,8 +331,28 @@
       flex-shrink: 0;
     }
 
+    .card-head img.logo {
+      width: 56px;
+      height: 56px;
+      background: #fff;
+      padding: 3px;
+    }
+
     .card p {
       margin-top: 0.6rem;
+    }
+
+    .card p.quote,
+    .bits p.quote {
+      border-left: 3px solid var(--accent);
+      padding: 0.1rem 0 0.1rem 0.85rem;
+      color: var(--heading);
+      font-style: italic;
+    }
+
+    .card p.quote {
+      margin-top: 0.9rem;
+      margin-bottom: 0.3rem;
     }
 
     .card .more {
@@ -334,10 +366,7 @@
     }
 
     .card figure.diagram img {
-      width: auto;
-      max-height: 460px;
-      margin: 0 auto;
-      background: #fff;
+      background: #161b22;
     }
 
     .card figure.shot img {
@@ -549,6 +578,58 @@
         height: 160px;
       }
     }
+
+    /* ---------- tap to zoom ---------- */
+
+    .zoomable {
+      cursor: zoom-in;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(1, 4, 9, 0.92);
+      cursor: zoom-out;
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lightbox button {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--heading);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .hero-text .story {
+        text-align: left;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -567,17 +648,17 @@
       <div class="hero-text">
         <h1>Hello Hello, I'm Yusuf <span class="wave" aria-hidden="true">👋</span></h1>
         <p class="lead">I build &amp; maintain software.</p>
-        <p class="story">
-          I've been programming since 2018.<br>
-          Started from point zero, where I enjoyed this job the most: turning my imagination into something real via HTML-CSS.<br>
-          Then Android apps and games: loved advertising them and seeing people download them on the Play Store.<br>
-          A different pleasure.<br>
-          Freelancing via WordPress followed: earned my first real money in tech, can't describe that joy with words!<br>
-          Then I got into backend systems and cloud, where the real tech world spins around.<br>
+        <div class="story">
+          <p>I've been programming since 2018.<br>
+          Started from point zero, where I enjoyed this job the most: turning my imagination into something real via HTML-CSS.</p>
+          <p>Then Android apps and games: loved advertising them and seeing people download them on the Play Store.<br>
+          A different pleasure.</p>
+          <p>Freelancing via WordPress followed: earned my first real money in tech, can't describe that joy with words!</p>
+          <p>Then I got into backend systems and cloud, where the real tech world spins around.<br>
           A totally different window to the world for me.<br>
-          Since then, I've been stacking my knowledge and practice on top of that.<br>
-          With AI getting into the job, I'm trying to be the best at utilizing it.
-        </p>
+          Since then, I've been stacking my knowledge and practice on top of that.</p>
+          <p>With AI getting into the job, I'm trying to be the best at utilizing it.</p>
+        </div>
 
         <ul class="links">
           <li>
@@ -643,12 +724,12 @@
         <p class="section-note">Things I built because I wanted to understand how they work.</p>
 
         <div class="grid">
-          <article class="card">
+          <article class="card wide">
             <h3>Platform Wallet</h3>
             <div class="meta">.NET 8 · double-entry ledger</div>
             <p>A self-hostable wallet a platform can drop in to track internal money: balances, store credit, points. Every write is two postings that sum to zero, a saga handles multi-step transfers and rolls back on failure, and two layers of idempotency make retries safe.</p>
             <figure class="diagram">
-              <img src="https://github.com/user-attachments/assets/ff0ab9f4-d328-45cd-a623-17407f0da73e" alt="Platform Wallet high-level architecture" width="842" height="1264" loading="lazy" onerror="this.parentElement.remove()">
+              <img src="assets/projects/platform-wallet-architecture.svg" alt="Platform Wallet architecture: API Gateway with Keycloak and Redis in front of Transaction Intake, Balance Query, Saga Orchestrator, Ledger and Webhook Dispatcher around RabbitMQ, with OpenTelemetry feeding Jaeger, Seq, Prometheus and Grafana" width="1280" height="680" loading="lazy">
             </figure>
             <ul class="tags">
               <li>C#</li><li>gRPC</li><li>RabbitMQ</li><li>PostgreSQL</li><li>Redis</li><li>Keycloak</li><li>OpenTelemetry</li>
@@ -656,11 +737,11 @@
             <a class="more" href="https://github.com/yusufdmn/platform-wallet" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
           </article>
 
-          <article class="card">
+          <article class="card wide">
             <h3>Umay Monitor</h3>
             <div class="meta">Graduation project · with Yasin Kucuk and Yusuf Demir</div>
             <p>A lighter, easier alternative to Nagios and Zabbix. A tiny agent on each server sends live CPU, RAM, disk and network metrics to a dashboard, with alert rules, Telegram notifications, service auto-restart and scheduled backups.</p>
-            <figure>
+            <figure class="shot">
               <img src="assets/projects/umay-dashboard.jpg" alt="Umay Monitor dashboard with live server metrics" width="1200" height="675" loading="lazy">
             </figure>
             <ul class="tags">
@@ -672,7 +753,7 @@
           <article class="card wide">
             <h3>DecenSocial</h3>
             <div class="meta">Decentralized social media · Ethereum Testnet</div>
-            <p>One of the most satisfying and proudest projects I've ever made:</p>
+            <p class="quote">One of the most satisfying and proudest projects I've ever made:</p>
             <p>A small social network that lives on the blockchain. Totally decentralized, free of authority and governed by the majority!</p>
             <p>Your account is an NFT, you pay with an ERC-20 token to get verified or to follow someone, and Solidity smart contracts take care of the rest: posts, followers, and reports that can get an account suspended.</p>
             <div class="strip desktop">
@@ -689,7 +770,7 @@
           <article class="card wide">
             <h3>Glory of Warrior</h3>
             <div class="meta">Unity · 3D arena battle game</div>
-            <p>The last game I made, that's where I understood making games is not for me :D</p>
+            <p class="quote">The last game I made, that's where I understood making games is not for me :D</p>
             <p>Poured lots of time and thought into having a clean and maintainable system behind it.</p>
             <p>A medieval arena where you fight AI enemies until you're the last one standing. Built with MVC, dependency injection and state machines for the AI, then tuned with GPU instancing, batching and a custom mesh combiner to cut draw calls.</p>
             <figure class="shot">
@@ -752,7 +833,7 @@
           <article class="card">
             <h3>Ball Stack Run</h3>
             <div class="meta">Unity · 2021 · once on Google Play</div>
-            <p>One of the billions of other Hyper Casual Games XD</p>
+            <p class="quote">One of the billions of other Hyper Casual Games XD</p>
             <div class="strip">
               <img src="assets/projects/ballstack-start.jpg" alt="Ball Stack Run start of a level" width="360" height="640" loading="lazy">
               <img src="assets/projects/ballstack-ring.jpg" alt="Ball Stack Run passing a ring obstacle" width="360" height="640" loading="lazy">
@@ -801,7 +882,8 @@
             <span class="icon" aria-hidden="true">✍️</span>
             <div>
               <strong>A Medium article</strong>
-              <p>Will continue writing one day! So far:<br><a href="https://medium.com/@yusuf_duman/how-to-make-customizable-editor-windows-simply-in-unity-6381e9ff311f" target="_blank" rel="noopener noreferrer">How to make customizable editor windows in Unity</a>, a step-by-step guide.</p>
+              <p class="quote">Will continue writing one day! So far:</p>
+              <p><a href="https://medium.com/@yusuf_duman/how-to-make-customizable-editor-windows-simply-in-unity-6381e9ff311f" target="_blank" rel="noopener noreferrer">How to make customizable editor windows in Unity</a>, a step-by-step guide.</p>
             </div>
           </li>
         </ul>
@@ -812,12 +894,22 @@
 
         <div class="facts">
           <div class="card">
-            <h3>Marmara University</h3>
-            <div class="meta">B.Sc. Computer Engineering · Istanbul · graduated Feb 2026</div>
+            <div class="card-head">
+              <img class="logo" src="assets/edu-marmara.png" alt="Marmara University logo" width="200" height="200">
+              <div>
+                <h3>Marmara University</h3>
+                <div class="meta">B.Sc. Computer Engineering · Istanbul · graduated Feb 2026</div>
+              </div>
+            </div>
           </div>
           <div class="card">
-            <h3>University of Málaga</h3>
-            <div class="meta">Erasmus exchange · Málaga, Spain</div>
+            <div class="card-head">
+              <img class="logo" src="assets/edu-malaga.png" alt="University of Málaga logo" width="200" height="200">
+              <div>
+                <h3>University of Málaga</h3>
+                <div class="meta">Erasmus exchange · Málaga, Spain (my second home)</div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -840,5 +932,49 @@
       <p>&copy; 2026 Yusuf Duman</p>
     </footer>
   </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button type="button" aria-label="Close">&times;</button>
+    <img alt="">
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById('lightbox');
+      var big = box.querySelector('img');
+      var last = null;
+
+      function open(img) {
+        last = img;
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        box.hidden = false;
+        document.body.style.overflow = 'hidden';
+        box.querySelector('button').focus();
+      }
+
+      function close() {
+        box.hidden = true;
+        big.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (last) last.focus();
+      }
+
+      document.querySelectorAll('.avatar, .card figure img, .strip img').forEach(function (img) {
+        img.classList.add('zoomable');
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.addEventListener('click', function () { open(img); });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+        });
+      });
+
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !box.hidden) close();
+      });
+    })();
+  </script>
 </body>
 </html>
